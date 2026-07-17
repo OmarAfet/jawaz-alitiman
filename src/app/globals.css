@@ -1,26 +1,148 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ─── جواز الائتمان — clean white theme, flat solid colors, no gradients ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.9rem;
+
+  --background: oklch(0.988 0.003 100);
+  --foreground: oklch(0.21 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 240);
+
+  --primary: oklch(0.52 0.125 166);
+  --primary-foreground: oklch(0.99 0.003 170);
+  --secondary: oklch(0.955 0.008 175);
+  --secondary-foreground: oklch(0.32 0.03 200);
+  --muted: oklch(0.962 0.006 160);
+  --muted-foreground: oklch(0.5 0.018 220);
+  --accent: oklch(0.945 0.02 168);
+  --accent-foreground: oklch(0.3 0.04 190);
+  --destructive: oklch(0.58 0.21 27);
+  --destructive-foreground: oklch(0.99 0.005 20);
+
+  --border: oklch(0.915 0.007 190);
+  --input: oklch(0.9 0.008 190);
+  --ring: oklch(0.52 0.125 166);
+
+  --gold: oklch(0.68 0.13 83);
+  --success: oklch(0.55 0.135 158);
+  --warning: oklch(0.68 0.145 78);
+
+  --chart-1: oklch(0.55 0.135 165);
+  --chart-2: oklch(0.7 0.14 85);
+  --chart-3: oklch(0.55 0.12 235);
+  --chart-4: oklch(0.62 0.19 26);
+  --chart-5: oklch(0.55 0.15 300);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-gold: var(--gold);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── flat effects (shadows and motion only — no gradients) ─────────────── */
+
+/* soft elevation for hero cards / key panels */
+.elevated {
+  box-shadow:
+    0 1px 2px oklch(0.2 0.02 240 / 6%),
+    0 12px 32px -16px oklch(0.2 0.02 240 / 14%);
+}
+
+.elevated-primary {
+  box-shadow:
+    0 1px 2px oklch(0.2 0.02 240 / 5%),
+    0 14px 36px -18px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.fade-up-1 { animation-delay: 80ms; }
+.fade-up-2 { animation-delay: 180ms; }
+.fade-up-3 { animation-delay: 300ms; }
+.fade-up-4 { animation-delay: 420ms; }
+
+/* Tabular numerals for financial figures */
+.tabular-nums,
+td.num,
+.kpi-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep charts LTR internally so axes render predictably */
+.chart-ltr {
+  direction: ltr;
+}
+
+/* ─── print: reports print as clean white documents ─────────────────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-clean {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 14mm;
+  }
 }

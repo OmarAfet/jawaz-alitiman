@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# جواز الائتمان 🪪
 
-## Getting Started
+**المدير المالي الذكي للمنشآت الصغيرة — يولّد القوائم المالية والملف الائتماني الذي لم تملكه المنشأة يومًا.**
 
-First, run the development server:
+> البنك يطلب قوائم مالية لا تملكها المنشأة الصغيرة. نحن نولّدها — من بيانات تفرضها الدولة أصلًا:
+> فواتير **فاتورة (ZATCA)** الإلزامية + بيانات الحساب عبر **المصرفية المفتوحة (ساما)** —
+> فنفتح أوسع فجوة في رؤية 2030: وصول المنشآت الصغيرة إلى التمويل.
+>
+> 🏆 مشروع هاكاثون **أمد 2026** (مصرف الإنماء × أكاديمية طويق) — مسار الذكاء الاصطناعي التوليدي للتقنية المالية
+
+## ماذا يفعل؟
+
+| للمنشأة | للبنك (الإنماء) |
+|---|---|
+| قوائم مالية مولّدة تلقائيًا (دخل، تدفقات، ذمم) | ملف ائتماني موحّد مبني على بيانات موثقة |
+| **درجة جاهزية ائتمانية** من 8 فحوص بمعايير البنوك وكفالة | خفض تكلفة دراسة طلبات المنشآت الصغيرة جذريًا |
+| مذكرة ائتمانية يكتبها الذكاء الاصطناعي | قناة عملاء مؤهلين مرتّبين بالجاهزية |
+| مساعد مالي بالعربية يجيب من الأرقام الفعلية | القرار يبقى للمحلل البشري (مبادئ ساما للذكاء الاصطناعي) |
+
+**المبدأ الهندسي:** الأرقام تُحسب برمجيًا 100% (محرك مؤشرات حتمي)، والنموذج اللغوي يكتب السرد فقط — لا مجال لهلوسة الأرقام.
+
+## نسخة العرض (هذا المستودع)
+
+نسخة استعراضية **بلا قاعدة بيانات إطلاقًا** — مصممة للعرض في الهاكاثون والنشر المباشر على Vercel:
+
+- مجموعة بيانات واقعية مضمّنة في التطبيق (`src/data/demo.json`): 504 حركة بنكية و86 فاتورة ZATCA بصيغة UBL 2.1 الفعلية، مولّدة ثم مُحلّلة بمحللات المنتج الحقيقية.
+- حالة العرض (تحصيل المتأخرات + التقارير المولّدة) تعيش في متصفح المستخدم (localStorage) — زر «إعادة ضبط العرض التجريبي» يعيد كل شيء.
+- Gemini يعمل عبر مسارين خفيفين على الخادم (المحادثة + توليد المذكرات)؛ وبدون مفتاح، تسقط كل الميزات تلقائيًا إلى قوالب برمجية فلا ينكسر العرض أبدًا.
+- في المنتج الحقيقي تُستبدل الطبقة الثابتة بربط المصرفية المفتوحة المرخص + ZATCA API — نقطة الدخول واحدة (`src/lib/demo.ts`).
+
+## التقنيات
+
+Next.js 16 (App Router) · shadcn/ui + Tailwind v4 (RTL) · AI SDK v7 + **Gemini** · Recharts
+
+قواعد التصميم: ثيم أبيض نظيف بألوان صريحة (أخضر زمردي + ذهبي) **بدون أي تدرجات لونية**، وكل الأرقام بالأرقام الغربية (0-9)، والتقارير تُطبع كمستند A4 نظيف.
+
+## التشغيل المحلي
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+
+# اختياري: لتفعيل المساعد الذكي والسرد المولّد بـ Gemini
+# أضف في .env.local:
+#   GEMINI_API_KEY=...   (من https://aistudio.google.com/apikey)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+لا Docker، لا قاعدة بيانات، لا حسابات — افتح الرابط وادخل «العرض التجريبي».
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## سيناريو العرض (90 ثانية)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **لوحة المعلومات** — منشأة تموين حقيقية الملامح: 13 شهر بيانات، موسم رمضان ظاهر في الإيرادات، والدرجة **58 «قريب من الجاهزية»** 🟠 والسبب واضح: فواتير متأخرة بـ 440 ألف.
+2. **الملف الائتماني** — «أسرع تحسين متاح»: رسائل مطالبة جاهزة لكل فاتورة → زر التحصيل (محاكاة) → **الدرجة تقفز إلى 95 «جاهز للتقديم»** 🟢 وDSCR من 1.09 إلى 3.17 أمام اللجنة.
+3. حرّك **شريط مبلغ التمويل** وشاهد القسط وDSCR والدرجة تتحدث لحظيًا.
+4. **«جهّزني للبنك»** — تتولّد المذكرة الائتمانية كاملة وتفتح كمستند قابل للطباعة.
+5. **واجهة البنك** — المنشأة تظهر في صندوق وارد محلل الائتمان: ملف موحّد، درجة، DSCR — دراسة من دقائق بدل أسابيع.
+6. **المساعد المالي** — «هل أقدر أوظف موظف براتب 6000؟» → إجابة مبنية على التدفق المحسوب (يتطلب مفتاح Gemini).
+7. **صفحة الأدلة والجدوى** (`/why`) — لأسئلة اللجنة: 3 رسوم بيانية للمشكلة، مسارا «لماذا الآن»، نموذج ربحية الإنماء، و13 مصدرًا مرقّمًا بروابطها.
 
-## Learn More
+## كيف يعمل من الداخل
 
-To learn more about Next.js, take a look at the following resources:
+```
+demo-data/ (CSV + ZATCA XML) ──► المحللات الحقيقية ──► src/data/demo.json (مضمّن في البناء)
+                                                            ▼
+              lib/metrics.ts — محرك حتمي: سلاسل شهرية، أعمار ذمم،
+              تركّز عملاء، DSCR، توقعات 13 أسبوعًا … (بدون LLM)
+                                                            ▼
+              lib/readiness.ts — 8 فحوص موزونة → درجة من 100
+                                                            ▼
+   المتصفح: الحالة والتفاعل لحظيًا     |     الخادم: /api/chat و /api/generate
+   (التحصيل، المحاكي، التقارير)        |     (Gemini يكتب السرد من الأرقام المحسوبة فقط)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## الأوامر
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| الأمر | الوظيفة |
+|---|---|
+| `npm run dev` | تشغيل التطبيق |
+| `npm run build` | بناء الإنتاج |
+| `npm run gen:demo` | إعادة توليد بيانات مؤسسة رواسي (CSV + XML) في `demo-data/` |
+| `npm run gen:json` | تحويل demo-data إلى `src/data/demo.json` عبر المحللات الفعلية |
+| `npm run verify:demo` | فحص معايرة الدرجة قبل/بعد التحصيل |
 
-## Deploy on Vercel
+## النشر على Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+المستودع يُنشر كما هو (استيراد من GitHub أو `vercel --prod`). المتغير الوحيد الاختياري:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+GEMINI_API_KEY   # يفعّل المساعد المالي والسرد الذكي؛ بدونه تعمل القوالب البرمجية
+```
+
+## الامتثال — بالتصميم لا بالشعارات
+
+- **مبادئ ساما للذكاء الاصطناعي:** المنصة لا تتخذ قرار الائتمان؛ تجهّز ملفًا يقرّر فيه موظف البنك.
+- **المصرفية المفتوحة:** الوصول للبيانات بموافقة صريحة قابلة للإلغاء.
+- **حياد الأرقام:** كل رقم في التقارير محسوب بكود قابل للتدقيق؛ النموذج اللغوي ممنوع من الحساب.
